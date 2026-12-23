@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+html, body, [class*="css"] {font-family: "Arial Black", "Trebuchet MS", sans-serif;}
+.stApp {
+    /* Soft champagne-beige overlay keeps the wedding image subtle and readable. */
+    background:
+      linear-gradient(135deg, rgba(238, 229, 214, 0.80), rgba(232, 222, 206, 0.82));
+    background-attachment: fixed;
+}
+[data-testid="stMain"], [data-testid="stMainBlockContainer"] {background: transparent !important;}
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"],
+[data-testid="stAppDeployButton"], .stDeployButton, #MainMenu, footer {display: none !important;}
+.block-container {padding-top: 1.6rem; max-width: 1180px;}
+
+/* ----- Animations ----- */
+@keyframes fadeUp {from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: none;}}
+@keyframes fadeIn {from {opacity: 0;} to {opacity: 1;}}
+@keyframes slideIn {from {opacity: 0; transform: translateX(-60px);} to {opacity: 1; transform: none;}}
+@keyframes slideDown {from {opacity: 0; transform: translateY(-40px);} to {opacity: 1; transform: none;}}
+@keyframes gradientMove {0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;}}
+@keyframes floaty {0%, 100% {transform: translateY(0);} 50% {transform: translateY(-12px);}}
+@keyframes grow {from {width: 0;}}
+@keyframes pulse {0% {box-shadow: 0 0 0 0 rgba(245,158,11,0.6);} 70% {box-shadow: 0 0 0 12px rgba(245,158,11,0);} 100% {box-shadow: 0 0 0 0 rgba(245,158,11,0);}}
+@keyframes confettiFall {from {transform: translateY(0) rotate(0deg);} to {transform: translateY(108vh) rotate(760deg);}}
+@keyframes draw {to {stroke-dashoffset: 0;}}
+@keyframes pop {0% {transform: scale(0.4); opacity: 0;} 70% {transform: scale(1.08);} 100% {transform: scale(1); opacity: 1;}}
+@keyframes ring {0% {box-shadow: 0 0 0 0 rgba(16,185,129,0.5);} 100% {box-shadow: 0 0 0 26px rgba(16,185,129,0);}}
+
+/* ----- Top navigation bar ----- */
+.st-key-topbar {background: #ffffff; border-radius: 20px; padding: 10px 24px; margin-bottom: 22px;
+                box-shadow: 0 8px 26px rgba(11, 31, 58, 0.14); animation: slideDown 0.8s ease both;}
+.brand {font-size: 22px; font-weight: 800; color: #0b1f3a; padding-top: 6px;}
+.st-key-nav [role="radiogroup"] {justify-content: flex-end; gap: 10px;}
+.st-key-nav label[data-baseweb="radio"] {background: #eaf0f7; padding: 8px 20px; border-radius: 30px; margin: 0;
+                                          cursor: pointer; transition: all 0.2s ease;}
+.st-key-nav label[data-baseweb="radio"] > div:first-child {display: none;}
+.st-key-nav label[data-baseweb="radio"] p {font-weight: 600; color: #0b1f3a; margin: 0;}
+.st-key-nav label[data-baseweb="radio"]:hover {transform: translateY(-3px); background: #d6e2ef;}
+.st-key-nav label[data-baseweb="radio"]:has(input:checked) {background: linear-gradient(90deg, #17446b, #1d6a8f);
+                                                             box-shadow: 0 8px 18px rgba(23, 68, 107, 0.4);}
+.st-key-nav label[data-baseweb="radio"]:has(input:checked) p {color: #ffffff;}
+
+/* ----- Hero banner ----- */
+.hero {position: relative; overflow: hidden; background: linear-gradient(120deg, #0b1f3a, #17446b, #1d6a8f);
+       background-size: 300% 300%; animation: gradientMove 10s ease infinite;
+       border-radius: 26px; padding: 40px 46px; margin-bottom: 24px;
+       box-shadow: 0 16px 38px rgba(11, 31, 58, 0.35);}
+.hero::before, .hero::after {content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.12);
+                             animation: floaty 6s ease-in-out infinite;}
+.hero::before {width: 190px; height: 190px; right: -40px; top: -60px;}
+.hero::after {width: 120px; height: 120px; right: 160px; bottom: -50px; animation-delay: 1.5s;}
+.hero-title {color: #ffffff; font-size: 42px; font-weight: 800; line-height: 1.15; animation: fadeUp 0.9s ease both;}
+.hero-sub {color: #ffffff; opacity: 0.93; font-size: 17px; margin-top: 10px; max-width: 700px; animation: fadeUp 1.1s ease both;}
+.float {display: inline-block; animation: floaty 3s ease-in-out infinite;}
+.chip {display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.45);
+       color: #ffffff; padding: 6px 16px; border-radius: 30px; margin: 16px 8px 0 0; font-size: 14px;
+       animation: fadeUp 1.4s ease both;}
+
+/* ----- How it works ----- */
+.how {background: #ffffff; border-radius: 18px; padding: 20px; text-align: center; color: #1f2937;
+      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.1); animation: fadeUp 0.8s ease both;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;}
+.how:hover {transform: translateY(-6px); box-shadow: 0 16px 30px rgba(11, 31, 58, 0.25);}
+.how-icon {font-size: 34px;}
+.how-title {font-weight: 700; color: #0b1f3a; margin-top: 6px;}
+.how-text {font-size: 13px; color: #5b5470; margin-top: 4px;}
+
+/* ----- About / project information at the bottom of the home page ----- */
+.site-footer {
+    background: linear-gradient(120deg, rgba(248, 243, 234, 0.96), rgba(231, 220, 202, 0.94));
+    border-top: 1px solid rgba(139, 119, 91, 0.28);
+    border-radius: 16px 16px 0 0;
+    padding: 22px 26px 18px 26px;
+    margin: 42px 0 0 0;
+    box-shadow: 0 -5px 20px rgba(74, 58, 38, 0.06);
+}
+.footer-title {font-family: "Arial Black", "Trebuchet MS", sans-serif; font-size: 18px;
+               font-weight: 700; color: #a47b4f !important; margin-bottom: 8px;}
+.footer-copy {font-size: 12.5px; line-height: 1.85; color: #756957; font-weight: 400;}
+.footer-copy strong {color: #554735; font-weight: 600;}
+.footer-note {font-size: 11px; color: #91836f; margin-top: 10px;
+              border-top: 1px solid rgba(139,119,91,0.20); padding-top: 9px;}
+
+/* ----- Form card (center of the page) ----- */
+.st-key-form_card {background: #ffffff; border-radius: 26px; padding: 30px 36px; margin: 26px 0;
+                   box-shadow: 0 14px 40px rgba(11, 31, 58, 0.18); border-top: 6px solid #c9a227;
+                   animation: fadeUp 0.9s ease both;}
+.form-title {font-size: 30px; font-weight: 800; color: #0b1f3a; text-align: center;}
+.form-sub {font-size: 19px; color: #5b5470; text-align: center; margin: 6px auto 18px auto; max-width: 560px;}
+.st-key-in_name {animation: slideIn 0.7s ease both; animation-delay: 0.15s;}
+.st-key-in_budget {animation: slideIn 0.7s ease both; animation-delay: 0.3s;}
+.st-key-in_guests {animation: slideIn 0.7s ease both; animation-delay: 0.45s;}
+.st-key-in_range {animation: slideIn 0.7s ease both; animation-delay: 0.6s;}
+.st-key-in_only {animation: slideIn 0.7s ease both; animation-delay: 0.75s;}
+.st-key-btn_search {animation: slideIn 0.7s ease both; animation-delay: 0.9s;}
+
+/* ----- Section headings ----- */
+.section {font-size: 26px; font-weight: 700; color: #0b1f3a; margin: 8px 0 16px 0; animation: fadeIn 0.8s ease both;}
+
+/* ----- Hall / booking cards ----- */
+.card {background: #ffffff; border-radius: 18px; padding: 20px 24px; margin-bottom: 8px;
+       border-left: 7px solid #c9a227; color: #1f2937; box-shadow: 0 6px 20px rgba(11, 31, 58, 0.12);
+       animation: fadeUp 0.7s ease both; transition: transform 0.25s ease, box-shadow 0.25s ease;}
+.card:hover {transform: translateY(-6px); box-shadow: 0 16px 34px rgba(11, 31, 58, 0.28);}
+.hall {font-size: 21px; font-weight: 700; color: #0b1f3a;}
+.meta {font-size: 14px; color: #5b5470; margin-top: 4px;}
+.price {font-size: 16px; font-weight: 700; color: #047857; margin-top: 10px;}
+.tag {display: inline-block; background: #eaf0f7; color: #17446b; padding: 4px 12px;
+      border-radius: 20px; margin: 8px 6px 0 0; font-size: 12px; font-weight: 500;}
+.badge {display: inline-block; background: #c9a227; color: #1f1600; padding: 3px 12px; border-radius: 20px;
+        font-size: 12px; font-weight: 700; margin-left: 10px; animation: pulse 2s infinite;}
+.est {display: inline-block; background: #fef3c7; color: #92400e; padding: 2px 9px;
+      border-radius: 12px; font-size: 11px; font-weight: 600;}
+
+/* ----- Budget plan ----- */
+.plan {background: #ffffff; border-radius: 18px; padding: 20px 22px; color: #1f2937;
+       box-shadow: 0 6px 20px rgba(11, 31, 58, 0.12); animation: fadeUp 0.8s ease both;}
+.plan-row {font-size: 14px; font-weight: 600; margin-top: 14px; display: flex; justify-content: space-between;}
+.bar-bg {background: #e3eaf3; border-radius: 10px; height: 9px; margin-top: 5px;}
+.bar {background: linear-gradient(90deg, #c9a227, #f59e0b); height: 9px; border-radius: 10px; animation: grow 1.4s ease both;}
+
+/* ----- Tiles, status pills, tracking steps ----- */
+.tile {background: #ffffff; border-radius: 18px; padding: 18px; text-align: center; color: #1f2937;
+       box-shadow: 0 6px 20px rgba(11, 31, 58, 0.12); animation: fadeUp 0.7s ease both; transition: transform 0.25s ease;}
+.tile:hover {transform: translateY(-5px);}
+.tile-num {font-size: 28px; font-weight: 800; color: #17446b;}
+.tile-label {font-size: 13px; color: #5b5470; font-weight: 500;}
+.pill {display: inline-block; padding: 3px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #ffffff; margin-left: 8px;}
+.pill-Pending {background: #b45309;}
+.pill-Confirmed {background: #059669;}
+.pill-Rejected {background: #dc2626;}
+.steps {display: flex; margin-top: 16px;}
+.step {flex: 1; text-align: center; font-size: 12px; font-weight: 600; color: #9a93ad; position: relative;}
+.step::before {content: ""; position: absolute; top: 15px; left: -50%; width: 100%; height: 3px; background: #e5e0f0; z-index: 0;}
+.step:first-child::before {display: none;}
+.dot {position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: #e5e0f0; color: #ffffff;
+      margin: 0 auto 6px auto; line-height: 32px; font-size: 14px;}
+.step.done {color: #047857;} .step.done .dot {background: #059669; animation: pop 0.6s ease both;} .step.done::before {background: #059669;}
+.step.active {color: #b45309;} .step.active .dot {background: #f59e0b; animation: pulse 1.6s infinite;}
+.step.rejected {color: #b91c1c;} .step.rejected .dot {background: #dc2626; animation: pop 0.6s ease both;} .step.rejected::before {background: #dc2626;}
+.note {margin-top: 14px; padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 500;}
+.note-Pending {background: #fef3c7; color: #92400e;}
+.note-Confirmed {background: #d1fae5; color: #065f46;}
+.note-Rejected {background: #fee2e2; color: #991b1b;}
+
+/* ----- Booking success animation ----- */
+.confetti {position: fixed; top: -24px; width: 9px; height: 15px; z-index: 99999; pointer-events: none;
+           animation: confettiFall linear both;}
+.success {background: #ffffff; border-radius: 24px; padding: 30px; text-align: center; margin-bottom: 22px; color: #1f2937;
+          box-shadow: 0 16px 40px rgba(16, 185, 129, 0.25); border: 2px solid #10b981; animation: pop 0.7s ease both;}
+.check-circle {width: 84px; height: 84px; border-radius: 50%; background: #10b981; margin: 0 auto 14px auto;
+               animation: ring 1.6s ease-out 3;}
+.success-title {font-size: 26px; font-weight: 800; color: #047857;}
+.success-text {font-size: 19px; color: #5b5470; margin-top: 6px;}
+
+/* ----- Buttons ----- */
+.stButton > button, .stFormSubmitButton > button {
+    background: linear-gradient(90deg, #17446b, #1d6a8f); border: none; border-radius: 12px; cursor: pointer;
+    padding: 0.6rem 1.2rem; font-weight: 600; transition: transform 0.2s ease, box-shadow 0.2s ease;}
+.stButton > button p, .stFormSubmitButton > button p {color: #ffffff;}
+.stButton > button:hover, .stFormSubmitButton > button:hover {
+    transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 22px rgba(23, 68, 107, 0.4);}
+.stButton > button:active, .stFormSubmitButton > button:active {transform: scale(0.96);}
+/* ----- Professional typography ----- */
+.brand, .hero-title, .form-title, .section, .hall, .how-title, .success-title, .tile-num
+    {font-family: "Arial Black", "Trebuchet MS", sans-serif; letter-spacing: 0.2px;}
+.hero-title::after {content: ""; display: block; width: 72px; height: 4px; background: #c9a227; border-radius: 4px; margin-top: 12px;}
+.hero-title {font-size: 40px;}
+.form-title {font-size: 32px;}
+.hall {font-size: 22px;}
+
+/* ===== Luxury wedding homepage mockup theme ===== */
+/* Remove Streamlit's extra top header strip so the navigation starts cleanly. */
+header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+.stAppViewContainer > .main {padding-top: 0 !important;}
+.stApp {
+  background-image: linear-gradient(rgba(248, 231, 207, .66), rgba(248, 231, 207, .72)) !important;
+  background-size: cover !important; background-position: center center !important;
+  background-attachment: fixed !important; background-repeat: no-repeat !important;
+}
+[data-testid="stMain"], [data-testid="stMainBlockContainer"] {background: transparent !important;}
+.block-container {max-width: 1580px !important; padding: .45rem 1.15rem 0 !important;}
+/* Keep the navigation area transparent: no long strip behind the buttons. */
+.st-key-topbar {background:transparent !important; border:0 !important;
+  width:100% !important; box-sizing:border-box !important; border-radius:0 !important;
+  padding:2px 16px 0 !important; margin:0 0 22px !important; overflow:visible !important;
+  box-shadow:none !important;}
+.st-key-topbar [data-testid="stHorizontalBlock"] {align-items:center !important; gap:12px !important;}
+.st-key-topbar [data-testid="column"] {min-width:0 !important;}
+.st-key-nav {min-width:0 !important; width:100% !important;}
+@media (min-width: 901px) and (max-width: 1450px) {
+  .brand {font-size:23px !important;}
+  .st-key-topbar {padding:7px 13px !important;}
+  .st-key-nav label[data-baseweb="radio"] {padding:8px 12px !important;}
+  .st-key-nav label[data-baseweb="radio"] p {font-size:15.5px !important; font-family: "Arial Black", "Trebuchet MS", sans-serif; font-weight:700 !important; letter-spacing:.2px !important;}
+}
+.brand {display:flex !important; align-items:center !important; justify-content:flex-start !important;
+  gap:13px !important; font-family:Georgia, "Times New Roman", serif !important;
+  color:#542807 !important; font-size:34px !important; font-style:italic !important;
+  font-weight:700 !important; line-height:1.02 !important; letter-spacing:-.7px !important;
+  white-space:nowrap !important; padding:0 0 7px !important; transform:translateY(-7px) !important;}
+.brand-mark {font-family:Georgia, "Times New Roman", serif !important; font-size:42px !important;
+  line-height:1 !important; color:#a8752c !important; white-space:nowrap !important;}
+.brand-copy {display:flex !important; flex-direction:column !important; align-items:flex-start !important;
+  gap:0 !important; line-height:1.02 !important;}
+.brand-copy span {display:block !important; white-space:nowrap !important;}
+.st-key-nav [role="radiogroup"] {justify-content:flex-end !important; gap:12px !important;
+  flex-wrap:nowrap !important; width:100% !important; overflow:visible !important; min-width:0 !important;}
+/* Three individual, compact oval navigation buttons with their own colours. */
+.st-key-nav label[data-baseweb="radio"] {padding:12px 23px !important;
+  border:1.5px solid transparent !important; border-radius:999px !important; margin:0 !important;
+  white-space:nowrap !important; flex:0 0 auto !important; min-height:0 !important;
+  box-shadow:0 3px 9px rgba(91,53,17,.12) !important; transition:all .2s ease !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(1) {background:#f1dfc5 !important; border-color:#c49a69 !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(2) {background:#ead8c6 !important; border-color:#b98768 !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(3) {background:#e8dfc1 !important; border-color:#aa9254 !important;}
+.st-key-nav label[data-baseweb="radio"] > div:first-child {display:none !important;}
+.st-key-nav label[data-baseweb="radio"] p {font-family:Georgia, "Times New Roman", serif !important;
+  font-size:22px !important; font-style:italic !important; font-weight:700 !important;
+  letter-spacing:0 !important; color:#542807 !important;
+  margin:0 !important; white-space:nowrap !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(1):has(input:checked) {background:#80502b !important; border-color:#80502b !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(2):has(input:checked) {background:#986447 !important; border-color:#986447 !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(3):has(input:checked) {background:#817044 !important; border-color:#817044 !important;}
+.st-key-nav label[data-baseweb="radio"]:has(input:checked) p {color:#fffaf1 !important;}
+.st-key-nav label[data-baseweb="radio"]:hover {filter:brightness(.97); transform:translateY(-2px) !important;}
+/* Homepage hero */
+.mock-hero {text-align:center; padding:25px 20px 30px; margin:0 auto 22px; max-width:1100px;
+  background:rgba(255,242,222,.30); border-radius:24px;}
+.mock-ornament {color:#8a4d13; font-size:34px; letter-spacing:12px; margin-bottom:4px;}
+.mock-title {font-family: "Arial Black", "Trebuchet MS", sans-serif; font-size:clamp(42px,5.2vw,76px); line-height:1.04;
+  font-weight:800; color:#713b0c; text-shadow:0 2px 1px rgba(255,255,255,.45);}
+.mock-tagline {font-family: "Arial Black", "Trebuchet MS", sans-serif; font-style:italic; font-size:clamp(25px,3vw,43px);
+  color:#7a4519; margin-top:5px;}
+.mock-tagline:before,.mock-tagline:after {content:' '; display:inline-block; width:90px; border-top:2px solid #8b5a2b;
+  margin:0 17px 10px;}
+.mock-description {font-size:18px; line-height:1.55; color:#4e3d2b; margin:10px auto 0; max-width:760px;}
+.mock-feature {height:160px; padding:17px 12px 13px; text-align:center; border-radius:19px;
+  background:rgba(255,244,226,.91); border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 5px 15px rgba(105,64,23,.13); color:#68400f; transition:transform .2s ease;}
+.mock-feature:hover {transform:translateY(-5px);}
+.mock-feature-icon {display:flex; align-items:center; justify-content:center; width:54px; height:54px; margin:0 auto 9px;
+  border-radius:50%; color:#fff8ed; background:#78420f; font-size:27px; box-shadow:0 3px 8px rgba(87,48,10,.2);}
+.mock-feature-title {font-family: "Arial Black", "Trebuchet MS", sans-serif; font-weight:700; color:#66370d; font-size:16px; margin-bottom:7px;}
+.mock-feature-copy {font-size:14px; line-height:1.4; color:#655442;}
+.mock-footer {margin:27px -1.15rem 0; padding:25px 3.3%; background:rgba(255,239,216,.94);
+  border-top:2px solid rgba(255,255,255,.8); display:flex; gap:28px; align-items:center; color:#664018;}
+.mock-footer-brand {font-family: "Arial Black", "Trebuchet MS", sans-serif; font-size:27px; font-weight:800; line-height:1.05; color:#713b0c;}
+.mock-footer-tag {font-size:12px; color:#80572f; margin-top:7px;}
+.mock-footer-heading {font-family: "Arial Black", "Trebuchet MS", sans-serif; font-size:19px; font-weight:700; color:#713b0c; margin-bottom:8px;}
+.mock-footer-copy {font-size:13px; line-height:1.55; color:#5e4a34;}
+.mock-footer-col {border-left:1px solid #b98b56; padding-left:25px; min-height:90px;}
+.mock-footer-links {font-size:13px; line-height:1.9; color:#5d4329;}
+.mock-copyright {margin:0 -1.15rem; padding:13px 3%; text-align:center; background:#75400f; color:#fff2dc;
+  font-size:13px; letter-spacing:.1px;}
+/* Existing app pages use the same warm palette */
+.hero {background:linear-gradient(120deg,rgba(117,64,15,.94),rgba(154,94,35,.92)) !important;
+  box-shadow:0 12px 30px rgba(91,53,17,.22) !important;}
+.section,.form-title,.hall {color:#713b0c !important;}
+.how,.card,.plan,.tile,.st-key-form_card {background:rgba(255,246,232,.96) !important;}
+.how-title {color:#713b0c !important;}
+.footer-title {color:#a47b4f !important;}
+@media(max-width:900px) {
+ .mock-feature {height:150px;}
+ .mock-tagline:before,.mock-tagline:after {width:35px; margin-left:7px; margin-right:7px;}
+ .mock-footer {display:block;}
+ .mock-footer-col {border-left:0; border-top:1px solid #c6a47b; padding:14px 0 0; margin-top:14px;}
+}

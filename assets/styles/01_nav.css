@@ -1,0 +1,10 @@
+/* Navigation typography: bold italic display lettering */
+.st-key-nav label[data-baseweb="radio"],
+.st-key-nav label[data-baseweb="radio"] p,
+.st-key-nav label[data-baseweb="radio"] span {
+    font-family: "Arial Black", "Trebuchet MS", sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    letter-spacing: 0.2px !important;
+}

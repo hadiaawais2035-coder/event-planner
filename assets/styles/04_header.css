@@ -1,0 +1,79 @@
+/* Header styling matched to the supplied mockup */
+.st-key-topbar {background:transparent !important; box-shadow:none !important;
+  border:0 !important; padding-top:4px !important; margin-bottom:18px !important;}
+.st-key-topbar [data-testid="stHorizontalBlock"] {align-items:center !important; gap:18px !important;}
+.brand {font-family:Georgia, "Times New Roman", serif !important; font-size:34px !important;
+  font-style:italic !important; font-weight:700 !important; color:#542807 !important;}
+.brand-mark {font-size:42px !important; color:#a8752c !important;}
+.st-key-nav [role="radiogroup"] {gap:15px !important; justify-content:flex-end !important;}
+.st-key-nav label[data-baseweb="radio"] {border-radius:999px !important;
+  padding:12px 23px !important; min-height:48px !important;}
+.st-key-nav label[data-baseweb="radio"] p {
+  font-family:Georgia, "Times New Roman", serif !important;
+  font-size:22px !important; font-style:italic !important; font-weight:700 !important;
+  line-height:1.1 !important; color:#542807 !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(1) {
+  background:#f4dfc3 !important; border-color:#c99a62 !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(2) {
+  background:#efc078 !important; border-color:#c9944e !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(3) {
+  background:#f3d7ad !important; border-color:#c79b68 !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(1):has(input:checked) {
+  background:#68350e !important; border-color:#68350e !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(2):has(input:checked) {
+  background:#d99b48 !important; border-color:#c58b3e !important;}
+.st-key-nav label[data-baseweb="radio"]:nth-of-type(3):has(input:checked) {
+  background:#e9c18b !important; border-color:#c79b68 !important;}
+.st-key-nav label[data-baseweb="radio"]:has(input:checked) p {color:#fff8ec !important;}
+@media (max-width:1450px) {
+  .brand {font-size:29px !important;}
+  .brand-mark {font-size:37px !important;}
+  .st-key-nav label[data-baseweb="radio"] {padding:10px 16px !important;}
+  .st-key-nav label[data-baseweb="radio"] p {font-size:19px !important;}
+}
+
+/* Admin login panel: warm brown enclosure matching the Admin Portal banner */
+.st-key-admin_login_card {
+  background: linear-gradient(135deg, #4a250d 0%, #704016 5%, #8b5424 100%) !important;
+  border: 1px solid rgba(222, 183, 126, 0.75) !important;
+  border-radius: 22px !important;
+  padding: 28px 30px 26px !important;
+  margin: 22px 0 30px !important;
+  box-shadow: 0 14px 34px rgba(57, 31, 13, 0.28) !important;
+}
+.st-key-admin_login_card .admin-login-heading {
+  color: #fff4df !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 29px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  margin: 0 0 20px !important;
+}
+.st-key-admin_login_card label,
+.st-key-admin_login_card [data-testid="stWidgetLabel"] p {
+  color: #fff1dc !important;
+  font-weight: 600 !important;
+}
+.st-key-admin_login_card input {
+  background: #fffaf2 !important;
+  color: #4a250d !important;
+  border: 1px solid #d9b783 !important;
+  border-radius: 10px !important;
+}
+.st-key-admin_login_card [data-testid="stFormSubmitButton"] button {
+  background: linear-gradient(90deg, #3f1d08, #6d390f) !important;
+  color: #fff8ed !important;
+  border: 1px solid #d5ad75 !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  min-height: 46px !important;
+  box-shadow: 0 5px 12px rgba(25, 12, 4, 0.22) !important;
+}
+.st-key-admin_login_card [data-testid="stFormSubmitButton"] button:hover {
+  background: #8b5424 !important;
+  border-color: #f0d3a4 !important;
+}
+.st-key-admin_login_card [data-testid="stAlert"] {
+  background: rgba(255, 248, 237, 0.96) !important;
+  color: #542807 !important;
+}
