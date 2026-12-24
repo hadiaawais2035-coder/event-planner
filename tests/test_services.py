@@ -173,6 +173,14 @@ def test_default_photos_are_stable_and_repeated():
     ("mughal-e-azam-fort", "Mughal-e-Azam.avif"),
     ("grand-anmol-banquet-hall", "Grand Anmol Banquet Hall.jpg"),
     ("farooq-marquee", "Farooq Marquee.jpg"),
+    ("chalet-banquet-hall", "Chalet Banque.jpg"),
+    ("mezbaan-marquee", "Mezbaan Marquee.jpg"),
+    ("liberty-castle", "Liberty Castle.jpg"),
+    ("park-lane-banquets", "Park Lane Banquets.jpg"),
+    ("desom-banquet-halls", "DeSOM Banquet Halls.jpg"),
+    ("qasr-e-noor", "Qasr-e-Noor.webp"),
+    ("elysian-banquet", "Elysian Banquet.jpg"),
+    ("mehmaan-khana", "Mehmaan Khana.jpg"),
 ])
 def test_named_hall_photos_are_available(slug, filename):
     photos = photo_service.default_photos(slug)

@@ -42,6 +42,14 @@ def default_photos(slug: str) -> tuple[Path, ...]:
         "ritz-marriage-garden": "Ritz Marriage Garden.jpg",
         "shab-deg-marquee": "Shab Deg Marquee.jpg",
         "farooq-marquee": "Farooq Marquee.jpg",
+        "chalet-banquet-hall": "Chalet Banque.jpg",
+        "mezbaan-marquee": "Mezbaan Marquee.jpg",
+        "liberty-castle": "Liberty Castle.jpg",
+        "park-lane-banquets": "Park Lane Banquets.jpg",
+        "desom-banquet-halls": "DeSOM Banquet Halls.jpg",
+        "qasr-e-noor": "Qasr-e-Noor.webp",
+        "elysian-banquet": "Elysian Banquet.jpg",
+        "mehmaan-khana": "Mehmaan Khana.jpg",
     }
     named_photo = hall_photos.get(slug)
     if named_photo:
@@ -50,8 +58,8 @@ def default_photos(slug: str) -> tuple[Path, ...]:
             return (photo,)
 
     available = tuple(sorted(
-        p for p in folder.glob("hall-[123].jpg")
-        if p.is_file()
+        p for p in folder.iterdir()
+        if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".avif")
     ))
     if not available:
         return ()
