@@ -57,10 +57,25 @@ def default_photos(slug: str) -> tuple[Path, ...]:
         if photo.exists():
             return (photo,)
 
-    available = tuple(sorted(
-        p for p in folder.iterdir()
-        if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".avif")
-    ))
+    image_pool = (
+        "Chalet Banque.jpg",
+        "Couples Banquet Hall.jpg",
+        "DeSOM Banquet Halls.jpg",
+        "Elysian Banquet.jpg",
+        "Farooq Marquee.jpg",
+        "Gourmet Marquee.jpg",
+        "Grand Anmol Banquet Hall.jpg",
+        "Liberty Castle.jpg",
+        "Mehmaan Khana.jpg",
+        "Mezbaan Marquee.jpg",
+        "Park Lane Banquets.jpg",
+        "Ritz Marriage Garden.jpg",
+        "Shab Deg Marquee.jpg",
+        "Taj Mahal Banquet Hall.jpg",
+        "milano.jpg",
+        "muskan-fort.jpg",
+    )
+    available = tuple(folder / filename for filename in image_pool if (folder / filename).is_file())
     if not available:
         return ()
     start = sum(ord(char) for char in slug) % len(available)

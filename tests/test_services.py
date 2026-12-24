@@ -168,6 +168,11 @@ def test_default_photos_are_stable_and_repeated():
     assert first
 
 
+def test_bundled_photos_are_distributed_across_halls():
+    selected = {photo_service.default_photos(hall.slug)[0].name for hall in all_halls()}
+    assert len(selected) >= 8
+
+
 @pytest.mark.parametrize("slug, filename", [
     ("milano-event-complex", "milano.jpg"),
     ("mughal-e-azam-fort", "Mughal-e-Azam.avif"),
