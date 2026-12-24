@@ -161,6 +161,13 @@ def test_photo_save_list_delete(tmp_path):
     assert photo_service.list_photos("pearl-palace", root=tmp_path) == []
 
 
+def test_default_photos_are_stable_and_repeated():
+    first = photo_service.default_photos("pearl-palace")
+    second = photo_service.default_photos("pearl-palace")
+    assert first == second
+    assert first
+
+
 @pytest.mark.parametrize("slug, name, content", [
     ("pearl-palace", "x.exe", b"data"),
     ("pearl-palace", "x.png", b""),

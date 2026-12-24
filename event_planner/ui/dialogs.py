@@ -31,6 +31,8 @@ def availability_section(hall_name: str, key: str) -> None:
 def _photos_section(slug: str, name: str) -> None:
     photos = photo_service.list_photos(slug)
     if not photos:
+        photos = list(photo_service.default_photos(slug))
+    if not photos:
         st.markdown(photo_placeholder_html(name), unsafe_allow_html=True)
         st.caption("No photos uploaded for this hall yet.")
         return

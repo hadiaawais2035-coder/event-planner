@@ -25,6 +25,32 @@ def list_photos(slug: str, root: Path | None = None) -> list[Path]:
                   if p.suffix.lower().lstrip(".") in config.ALLOWED_PHOTO_TYPES)
 
 
+def default_photos(slug: str) -> tuple[Path, ...]:
+    """Return a stable set of bundled demo images for halls without uploads."""
+    folder = config.DEFAULT_PHOTOS_DIR
+    if not folder.exists():
+        return ()
+
+    hall_photos = {
+        "couples-banquet-hall": "Couples Banquet Hall.jpg",
+        "muskan-fort": "muskan-fort.jpg",
+    }
+    named_photo = hall_photos.get(slug)
+    if named_photo:
+        photo = folder / named_photo
+        if photo.exists():
+            return (photo,)
+
+    available = tuple(sorted(
+        p for p in folder.glob("hall-[123].jpg")
+        if p.is_file()
+    ))
+    if not available:
+        return ()
+    start = sum(ord(char) for char in slug) % len(available)
+    return tuple(available[(start + offset) % len(available)] for offset in range(len(available)))
+
+
 def save_photo(slug: str, filename: str, content: bytes, root: Path | None = None) -> Path:
     extension = Path(filename).suffix.lower().lstrip(".")
     if extension not in config.ALLOWED_PHOTO_TYPES:

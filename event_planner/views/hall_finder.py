@@ -102,6 +102,8 @@ def _result_row(match: HallMatch, rank: int, search: dict, summaries: dict, dist
     photo_col, card_col = st.columns([1, 3.2])
     with photo_col:
         photos = photo_service.list_photos(hall.slug)
+        if not photos:
+            photos = list(photo_service.default_photos(hall.slug))
         if photos:
             st.image(str(photos[0]), width="stretch")
         else:

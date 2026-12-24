@@ -6,6 +6,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("EVENT_PLANNER_DATA_DIR", PROJECT_ROOT / "data"))
 STYLES_DIR = PROJECT_ROOT / "assets" / "styles"
+DEFAULT_PHOTOS_DIR = PROJECT_ROOT / "assets" / "hall_images"
 
 BOOKINGS_FILE = DATA_DIR / "bookings.json"
 REVIEWS_FILE = DATA_DIR / "reviews.json"
