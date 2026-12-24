@@ -168,6 +168,18 @@ def test_default_photos_are_stable_and_repeated():
     assert first
 
 
+@pytest.mark.parametrize("slug, filename", [
+    ("milano-event-complex", "milano.jpg"),
+    ("mughal-e-azam-fort", "Mughal-e-Azam.avif"),
+    ("grand-anmol-banquet-hall", "Grand Anmol Banquet Hall.jpg"),
+    ("farooq-marquee", "Farooq Marquee.jpg"),
+])
+def test_named_hall_photos_are_available(slug, filename):
+    photos = photo_service.default_photos(slug)
+    assert photos
+    assert photos[0].name == filename
+
+
 @pytest.mark.parametrize("slug, name, content", [
     ("pearl-palace", "x.exe", b"data"),
     ("pearl-palace", "x.png", b""),

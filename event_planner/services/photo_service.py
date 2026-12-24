@@ -32,8 +32,16 @@ def default_photos(slug: str) -> tuple[Path, ...]:
         return ()
 
     hall_photos = {
-        "couples-banquet-hall": "Couples Banquet Hall.jpg",
+        "couples-banquet-hall": "Couples Banquet Hall.webp",
         "muskan-fort": "muskan-fort.jpg",
+        "mughal-e-azam-fort": "Mughal-e-Azam.avif",
+        "milano-event-complex": "milano.jpg",
+        "grand-anmol-banquet-hall": "Grand Anmol Banquet Hall.jpg",
+        "taj-mahal-banquet-hall": "Taj Mahal Banquet Hall.jpg",
+        "gourmet-marquee": "Gourmet Marquee.jpg",
+        "ritz-marriage-garden": "Ritz Marriage Garden.jpg",
+        "shab-deg-marquee": "Shab Deg Marquee.jpg",
+        "farooq-marquee": "Farooq Marquee.jpg",
     }
     named_photo = hall_photos.get(slug)
     if named_photo:
